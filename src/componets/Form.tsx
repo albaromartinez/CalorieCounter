@@ -1,15 +1,21 @@
 import categories from '../data/categories'
-import type {ChangeEvent, FormEvent} from 'react'
+import type {ChangeEvent, FormEvent, Dispatch} from 'react'
 import { useState } from 'react'
 import type { FormData } from '../types'
+import type { ActivityActions } from '../reducers/activity-reducer'
 
+type FormProps = {
+    dispatch: Dispatch<ActivityActions>
+}
 
-export default function () {
-    const [formData, setFormData] = useState<FormData>({
-        categories: 1,
-        activity: '',
-        calories: 0
-    })
+const initialFormData: FormData = {
+    categories: 1,
+    activity: '',
+    calories: 0
+};
+
+export default function ({dispatch}: FormProps) {
+    const [formData, setFormData] = useState<FormData>(initialFormData);
     const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const isNumberField = e.target.id === 'calories' || e.target.id === 'categories'; // verify if the field is a number (categories or calories)
 
@@ -33,6 +39,9 @@ export default function () {
 
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        dispatch({type: 'SAVE_ACTIVITY', payload:{newActivity:formData}});
+        
+        setFormData(initialFormData); // reset form after submit
     }
 
     return (

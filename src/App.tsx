@@ -1,6 +1,10 @@
 import Form from "./componets/Form"
+import { useReducer } from "react"
+import { ActivityReducer, inicialState } from "./reducers/activity-reducer"
 
 function App() {
+
+  const [state, dispatch] = useReducer(ActivityReducer, inicialState);
 
   return (
     <div className="h-screen bg-gradient-to-r from-indigo-500 from-4% via-sky-500 via-15% to-emerald-500 to-80% ...">
@@ -15,8 +19,8 @@ function App() {
 
       <section className=" py-20 px-5">
         <div className="max-w-lg mx-auto">
-          <Form 
-          
+          <Form
+            dispatch={dispatch}
           />
         </div>
       </section>
