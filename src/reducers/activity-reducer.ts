@@ -19,7 +19,6 @@ export const ActivityReducer = (
   action: ActivityActions
 ) => {
   if (action.type === "SAVE_ACTIVITY") {
-    console.log(action.payload.newActivity);
 
     return {
       ...state,

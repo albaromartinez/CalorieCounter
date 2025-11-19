@@ -1,6 +1,7 @@
-import categories from '../data/categories'
-import type {ChangeEvent, FormEvent, Dispatch} from 'react'
 import { useState } from 'react'
+import  {v4 as uuidv4} from 'uuid'
+import type {ChangeEvent, FormEvent, Dispatch} from 'react'
+import categories from '../data/categories'
 import type { FormData } from '../types'
 import type { ActivityActions } from '../reducers/activity-reducer'
 
@@ -9,6 +10,7 @@ type FormProps = {
 }
 
 const initialFormData: FormData = {
+    id: uuidv4(),
     categories: 1,
     activity: '',
     calories: 0
@@ -41,7 +43,7 @@ export default function ({dispatch}: FormProps) {
         e.preventDefault();
         dispatch({type: 'SAVE_ACTIVITY', payload:{newActivity:formData}});
         
-        setFormData(initialFormData); // reset form after submit
+        setFormData({...initialFormData, id: uuidv4()}); // reset form after submit
     }
 
     return (

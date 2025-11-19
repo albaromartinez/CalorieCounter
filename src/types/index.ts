@@ -4,6 +4,7 @@ type Category = {
 };
 
 type FormData = {
+  id: string;
   categories: number;
   activity: string;
   calories: number;
