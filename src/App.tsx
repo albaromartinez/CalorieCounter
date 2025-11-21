@@ -1,4 +1,5 @@
 import Form from "./componets/Form"
+import ActivityList from "./componets/ActivityList"
 import { useReducer } from "react"
 import { ActivityReducer, inicialState } from "./reducers/activity-reducer"
 
@@ -6,8 +7,9 @@ function App() {
 
   const [state, dispatch] = useReducer(ActivityReducer, inicialState);
 
+  console.log(state);
   return (
-    <div className="h-screen bg-gradient-to-r from-indigo-500 from-4% via-sky-500 via-15% to-emerald-500 to-80% ...">
+    <div className="h-auto bg-gradient-to-r from-indigo-500 from-4% via-sky-500 via-15% to-emerald-500 to-80% ...">
 
       <header className=" py-4 box-shadow-md bg-white/30 backdrop-blur-sm">
         <div className=" max-w-4xl mx-auto flex items-center justify-between  ">
@@ -25,6 +27,11 @@ function App() {
         </div>
       </section>
 
+      <section className="p-10 mx-auto max-w-full  bg-zinc-800/50 ">
+        <ActivityList
+          activities={state.activities}
+        />
+      </section>
 
     </div>
   )

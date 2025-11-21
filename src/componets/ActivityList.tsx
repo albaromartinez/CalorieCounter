@@ -1,0 +1,34 @@
+import React, { useMemo } from 'react'
+import categories from '../data/categories'
+import type { FormData } from '../types'
+export default function ActivityList(activities: { activities: FormData[] }) {
+    const categoryName = useMemo(() => (category: FormData['categories']) => {
+        return categories.map(cat => cat.id === category ? cat.name : '')
+    }, [activities])
+
+    return (
+        <>
+            <h2 className=" text-4xl font-bold text-white text-center">Activities and Foods</h2>
+
+            {activities.activities.map((item, index) => (
+                <div key={item.id} className='max-w-4xl mx-auto px-5 py-10 bg-amber-50 mt-5 flex justify-between shadow-md rounded-md'>
+                    <div className='space-y-2 relative px-5'>
+                        <p 
+                        className={`
+                            absolute z-1 -top-8 -left-8 px-10 py-2 text-white uppercase font-bold ${item.categories === 1 ? 'bg-lime-500' : item.categories === 2 ? 'bg-orange-500' : ''}`
+                        }
+                        >
+                            {categoryName(item.categories)}
+                        </p>
+                        <p className=' text-2xl font-bold pt-5 '>{item.activity}</p>
+                        <p className='text-3xl font-black text-lime-500 pt-2 '>{item.calories} <span> Calories</span>  </p>
+                    </div>
+                    <div className=''>
+                        <p>Yes</p>
+                        <p>No</p>
+                    </div>
+                </div>
+            ))}
+        </>
+    )
+}
