@@ -1,13 +1,15 @@
 import Form from "./componets/Form"
 import ActivityList from "./componets/ActivityList"
-import { useReducer } from "react"
+import { useEffect, useReducer } from "react"
 import { ActivityReducer, inicialState } from "./reducers/activity-reducer"
 
 function App() {
 
   const [state, dispatch] = useReducer(ActivityReducer, inicialState);
 
-  // console.log(state);
+  useEffect(() => {
+    localStorage.setItem('activities', JSON.stringify(state.activities));
+  }, [state.activities]);
   return (
     <div className="h-auto bg-gradient-to-r from-indigo-500 from-4% via-sky-500 via-15% to-emerald-500 to-80% ...">
 

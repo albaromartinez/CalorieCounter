@@ -11,8 +11,13 @@ export type ActivityState = {
   activeId: FormData["id"];
 };
 
+const saveActivitiesToLocalStorage = (): FormData[] =>{
+  const savedActivities = localStorage.getItem('activities');
+  return savedActivities ? JSON.parse(savedActivities) : [];
+}
+
 export const inicialState: ActivityState = {
-  activities: [],
+  activities: saveActivitiesToLocalStorage(),
   activeId: "",
 };
 
@@ -22,7 +27,7 @@ export const ActivityReducer = (
 ) => {
   if (action.type === "SAVE_ACTIVITY") {
     let updatedActivities: FormData[] = [];
-    
+
     if (state.activeId) {
       updatedActivities = state.activities.map((activity) =>
         activity.id === state.activeId ? action.payload.newActivity : activity
