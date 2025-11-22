@@ -1,12 +1,14 @@
-import { useState } from 'react'
-import  {v4 as uuidv4} from 'uuid'
-import type {ChangeEvent, FormEvent, Dispatch} from 'react'
+import { useState, useEffect } from 'react'
+import { v4 as uuidv4 } from 'uuid'
+import type { ChangeEvent, FormEvent, Dispatch } from 'react'
 import categories from '../data/categories'
 import type { FormData } from '../types'
-import type { ActivityActions } from '../reducers/activity-reducer'
+import type { ActivityActions, ActivityState } from '../reducers/activity-reducer'
+import type { ActivityListProps } from './ActivityList'
 
 type FormProps = {
-    dispatch: Dispatch<ActivityActions>
+    dispatch: Dispatch<ActivityActions>,
+    state: ActivityState;
 }
 
 const initialFormData: FormData = {
@@ -16,8 +18,18 @@ const initialFormData: FormData = {
     calories: 0
 };
 
-export default function ({dispatch}: FormProps) {
+export default function ({ dispatch, state }: FormProps) {
     const [formData, setFormData] = useState<FormData>(initialFormData);
+
+    useEffect(() => { 
+        if (state.activeId) {
+            const selectActivity = state.activities.find(activity => activity.id === state.activeId);
+            console.log('Selected Activity:', selectActivity);
+            console.log('Active ID changed:', state.activeId);
+            setFormData(selectActivity!);
+        }
+    }, [state.activeId]);
+
     const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
         const isNumberField = e.target.id === 'calories' || e.target.id === 'categories'; // verify if the field is a number (categories or calories)
 
@@ -41,9 +53,9 @@ export default function ({dispatch}: FormProps) {
 
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        dispatch({type: 'SAVE_ACTIVITY', payload:{newActivity:formData}});
-        
-        setFormData({...initialFormData, id: uuidv4()}); // reset form after submit
+        dispatch({ type: 'SAVE_ACTIVITY', payload: { newActivity: formData } });
+
+        setFormData({ ...initialFormData, id: uuidv4() }); // reset form after submit
     }
 
     return (

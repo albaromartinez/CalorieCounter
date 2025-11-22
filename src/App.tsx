@@ -7,7 +7,7 @@ function App() {
 
   const [state, dispatch] = useReducer(ActivityReducer, inicialState);
 
-  console.log(state);
+  // console.log(state);
   return (
     <div className="h-auto bg-gradient-to-r from-indigo-500 from-4% via-sky-500 via-15% to-emerald-500 to-80% ...">
 
@@ -23,6 +23,7 @@ function App() {
         <div className="max-w-lg mx-auto">
           <Form
             dispatch={dispatch}
+            state={state}
           />
         </div>
       </section>
@@ -30,6 +31,7 @@ function App() {
       <section className="p-10 mx-auto max-w-full  bg-zinc-800/50 ">
         <ActivityList
           activities={state.activities}
+          dispatch={dispatch}
         />
       </section>
 

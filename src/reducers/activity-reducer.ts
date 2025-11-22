@@ -1,17 +1,19 @@
 import { act } from "react";
 import type { FormData } from "../types";
 
-export type ActivityActions = {
-  type: "SAVE_ACTIVITY";
-  payload: { newActivity: FormData };
-};
+export type ActivityActions =
+  | { type: "SAVE_ACTIVITY"; payload: { newActivity: FormData } }
+  | { type: "SET-ACTIVEID"; payload: { id: FormData["id"] } }
+  | { type: "DELETE_ACTIVITY"; payload: { id: FormData["id"] } };
 
-type ActivityState = {
+export type ActivityState = {
   activities: FormData[];
+  activeId: FormData["id"];
 };
 
 export const inicialState: ActivityState = {
   activities: [],
+  activeId: "",
 };
 
 export const ActivityReducer = (
@@ -19,12 +21,38 @@ export const ActivityReducer = (
   action: ActivityActions
 ) => {
   if (action.type === "SAVE_ACTIVITY") {
+    let updatedActivities: FormData[] = [];
+    
+    if (state.activeId) {
+      updatedActivities = state.activities.map((activity) =>
+        activity.id === state.activeId ? action.payload.newActivity : activity
+      );
+      console.log("Updated Activities:", updatedActivities);
+    } else {
+      updatedActivities = [...state.activities, action.payload.newActivity];
+    }
 
     return {
       ...state,
-      activities: [...state.activities, action.payload.newActivity],
+      activities: updatedActivities,
+      activeId: "",
     };
   }
 
+  if (action.type === "SET-ACTIVEID") {
+    return {
+      ...state,
+      activeId: action.payload.id,
+    };
+  }
+
+  if (action.type === "DELETE_ACTIVITY") {
+    return {
+      ...state,
+      activities: state.activities.filter(
+        (activity) => activity.id !== action.payload.id
+      ),
+    };
+  }
   return state;
 };
