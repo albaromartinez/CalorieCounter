@@ -24,8 +24,6 @@ export default function ({ dispatch, state }: FormProps) {
     useEffect(() => { 
         if (state.activeId) {
             const selectActivity = state.activities.find(activity => activity.id === state.activeId);
-            console.log('Selected Activity:', selectActivity);
-            console.log('Active ID changed:', state.activeId);
             setFormData(selectActivity!);
         }
     }, [state.activeId]);

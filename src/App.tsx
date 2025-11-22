@@ -1,6 +1,6 @@
 import Form from "./componets/Form"
 import ActivityList from "./componets/ActivityList"
-import { useEffect, useReducer } from "react"
+import { useEffect, useMemo, useReducer } from "react"
 import { ActivityReducer, inicialState } from "./reducers/activity-reducer"
 
 function App() {
@@ -10,13 +10,16 @@ function App() {
   useEffect(() => {
     localStorage.setItem('activities', JSON.stringify(state.activities));
   }, [state.activities]);
+
+  const canActivitiesBeReset = useMemo(() => state.activities.length > 0, [state.activities]);
   return (
     <div className="h-auto bg-gradient-to-r from-indigo-500 from-4% via-sky-500 via-15% to-emerald-500 to-80% ...">
 
       <header className=" py-4 box-shadow-md bg-white/30 backdrop-blur-sm">
         <div className=" max-w-4xl mx-auto flex items-center justify-between  ">
-          <h1 className=" text-lg font-bold text-center">Calorie Counter</h1>
-          <button className=" bg-blue-500 text-white py-1 px-3 rounded shadow-2xl hover:bg-blue-600 ">Restart</button>
+          <h1 className=" text-2xl font-bold text-center uppercase">Calorie Counter</h1>
+          <button className=" bg-blue-500 text-white py-1 px-5 rounded shadow-2xl hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:not-enabled:" disabled={!canActivitiesBeReset}
+          onClick={() => dispatch({ type: "RESET_ACTIVITIES" })}>Restart Activities</button>
         </div>
       </header>
 

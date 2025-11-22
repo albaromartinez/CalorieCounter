@@ -4,17 +4,18 @@ import type { FormData } from "../types";
 export type ActivityActions =
   | { type: "SAVE_ACTIVITY"; payload: { newActivity: FormData } }
   | { type: "SET-ACTIVEID"; payload: { id: FormData["id"] } }
-  | { type: "DELETE_ACTIVITY"; payload: { id: FormData["id"] } };
+  | { type: "DELETE_ACTIVITY"; payload: { id: FormData["id"] } }
+  | { type: "RESET_ACTIVITIES" };
 
 export type ActivityState = {
   activities: FormData[];
   activeId: FormData["id"];
 };
 
-const saveActivitiesToLocalStorage = (): FormData[] =>{
-  const savedActivities = localStorage.getItem('activities');
+const saveActivitiesToLocalStorage = (): FormData[] => {
+  const savedActivities = localStorage.getItem("activities");
   return savedActivities ? JSON.parse(savedActivities) : [];
-}
+};
 
 export const inicialState: ActivityState = {
   activities: saveActivitiesToLocalStorage(),
@@ -57,6 +58,12 @@ export const ActivityReducer = (
       activities: state.activities.filter(
         (activity) => activity.id !== action.payload.id
       ),
+    };
+  }
+  if (action.type === "RESET_ACTIVITIES") {
+    return {
+      activities: [],
+      activeId: "",
     };
   }
   return state;
