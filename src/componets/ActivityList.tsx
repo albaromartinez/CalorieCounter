@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { use, useMemo } from 'react'
 import { PencilIcon, TrashIcon } from '@heroicons/react/24/outline'
 import type { Dispatch } from 'react'
 import categories from '../data/categories'
@@ -15,9 +15,13 @@ export default function ActivityList({ activities, dispatch }: ActivityListProps
         return categories.map(cat => cat.id === category ? cat.name : '')
     }, [activities])
 
+    const isEmpty = useMemo(() => activities.length === 0, [activities]);
+
     return (
         <>
             <h2 className=" text-4xl font-bold text-white text-center">Activities and Foods</h2>
+
+            {isEmpty && <p className=' text-white text-center mt-10 '>No activities added yet.</p>} {/*Show message if no activities */}
 
             {activities.map((item) => (
                 <div key={item.id} className='max-w-3xl mx-auto px-5 py-10 bg-amber-50 mt-5 flex justify-between shadow-md rounded-md'>

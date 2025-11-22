@@ -27,7 +27,7 @@ function App() {
           />
         </div>
       </section>
-
+      
       <section className="p-10 mx-auto max-w-full  bg-zinc-800/50 ">
         <ActivityList
           activities={state.activities}
