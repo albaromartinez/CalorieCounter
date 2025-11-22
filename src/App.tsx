@@ -3,6 +3,7 @@ import ActivityList from "./componets/ActivityList"
 import CalorieTracker from "./componets/CalorieTracker"
 import { useEffect, useMemo, useReducer } from "react"
 import { ActivityReducer, inicialState } from "./reducers/activity-reducer"
+import Footer from "./componets/Footer"
 
 function App() {
 
@@ -16,9 +17,9 @@ function App() {
   return (
     <div className="h-auto bg-gradient-to-r from-indigo-500 from-4% via-sky-500 via-15% to-emerald-500 to-80% ...">
 
-      <header className=" py-4 box-shadow-md bg-white/30 backdrop-blur-sm">
+      <header className=" py-4 box-shadow-md bg-zinc-800/50 backdrop-blur-sm">
         <div className=" max-w-4xl mx-auto flex items-center justify-between  ">
-          <h1 className=" text-2xl font-bold text-center uppercase">Calorie Counter</h1>
+          <h1 className=" text-2xl text-white font-bold text-center uppercase">Calorie Counter</h1>
           <button className=" bg-blue-500 text-white py-1 px-5 rounded shadow-2xl hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:not-enabled:" disabled={!canActivitiesBeReset}
           onClick={() => dispatch({ type: "RESET_ACTIVITIES" })}>Restart Activities</button>
         </div>
@@ -48,6 +49,9 @@ function App() {
           dispatch={dispatch}
         />
       </section>
+      <footer className="text-white text-center p-5 bg-gray-900">
+        <Footer></Footer>
+      </footer>
 
     </div>
   )
